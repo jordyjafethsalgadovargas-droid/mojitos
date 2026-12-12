@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mojito Lab | Catálogo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Open+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="Css/styles.css">
+    <link rel="stylesheet" href="Css/catalogo.css">
+    <link rel="stylesheet" href="Css/bartender_IA.css">
+</head>
+<body>
+
+    <!-- Barra de navegación -->
+    <nav class="navbar scrolled" id="mainNav">
+        <div class="nav-container">
+            <a class="navbar-brand" href="index.html">Mojitos</a>
+            <div class="nav-actions">
+                <button class="cart-btn-nav" id="openMyOrdersBtn" aria-label="Mis pedidos" title="Mis Pedidos" style="margin-right: 8px;">
+                    <i class="fas fa-receipt"></i>
+                    <span class="cart-badge" id="myOrdersCount">0</span>
+                </button>
+                <button class="cart-btn-nav" id="openCartBtn" aria-label="Ver carrito">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                    MENÚ <i class="fas fa-bars"></i>
+                </button>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="Catalogo.html" class="active">CATÁLOGO</a></li>
+                <li><a href="#bartender-ia" onclick="mojitoAiAbrirModal(); return false;">BARTENDER IA</a></li>
+                <li><a href="Nosotros.html">NOSOTROS</a></li>
+                <li><a href="index.html#contacto">CONTACTO</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cabecera compacta del Catálogo -->
+    <header class="catalog-header">
+        <div class="container">
+            <h1>Nuestro Catálogo</h1>
+            <p>Toca cualquier bebida para ver sus ingredientes, guardarla o hacer tu pedido directo.</p>
+        </div>
+    </header>
+
+    <!-- Grid de Productos -->
+    <main class="catalog-container">
+        <div class="product-grid" id="productGrid"></div>
+
+        <!-- Apartado de Próximos Sabores -->
+        <section class="upcoming-section" id="proximosSaboresSection" aria-labelledby="proximosSaboresTitle">
+            <div class="upcoming-header">
+                <h2 id="proximosSaboresTitle">Próximos sabores · ¿Cuál te gustaría probar?</h2>
+                <p>Estos sabores todavía no están disponibles. Ayúdanos a decidir si los incorporamos al catálogo marcando del 1 al 5 qué tanto te gustaría probarlos.</p>
+            </div>
+            <div class="product-grid" id="upcomingGrid"></div>
+        </section>
+
+        <div class="cta-container">
+            <a class="btn-primary" href="index.html">Regresar a la pagina principal &rarr;</a>
+        </div>
+    </main>
+
+    <!-- MODAL 1: Vista Detallada de un Producto -->
+    <div class="modal-backdrop" id="productModal">
+        <div class="modal-box">
+            <button class="modal-close" data-close="productModal" aria-label="Cerrar">&times;</button>
+            <img src="" alt="" id="detailImg" class="detail-img">
+            <div class="detail-body">
+                <span class="detail-tag" id="detailTag"></span>
+                <h2 id="detailName"></h2>
+                <p class="detail-price" id="detailPrice"></p>
+                <p class="detail-desc" id="detailDesc"></p>
+
+                <div class="detail-actions">
+                    <button class="btn-secondary" id="btnAddToCart">
+                        <i class="fas fa-cart-plus"></i> AÑADIR AL CARRITO
+                    </button>
+                    <button class="btn-primary-full" id="btnOrderDirect">
+                        CONFIRMAR Y PEDIR &rarr;
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Carrito de compras -->
+    <div class="modal-backdrop" id="cartModal">
+        <div class="modal-box">
+            <button class="modal-close" data-close="cartModal" aria-label="Cerrar">&times;</button>
+            <div class="modal-body-padded">
+                <h2>Tu Carrito</h2>
+                <p class="modal-subtitle">Productos guardados para tu pedido</p>
+                <div id="cartItemsList" class="cart-list"></div>
+                <div class="cart-footer" id="cartFooter">
+                    <div class="cart-total-row">
+                        <span>Total estimado:</span>
+                        <strong id="cartTotal">L 0.00</strong>
+                    </div>
+                    <button class="btn-primary-full" id="btnCheckoutCart">
+                        CONFIRMAR PEDIDO DEL CARRITO &rarr;
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Formulario de Confirmación de Pedido -->
+    <div class="modal-backdrop" id="orderModal">
+        <div class="modal-box">
+            <button class="modal-close" data-close="orderModal" aria-label="Cerrar">&times;</button>
+            <div class="modal-body-padded">
+                <h2>Confirmar Pedido</h2>
+                <p class="modal-subtitle">Completa tus datos para enviarlo por WhatsApp</p>
+
+                <form id="orderForm" class="order-form" novalidate>
+                    <div class="form-group">
+                        <label for="customerName">Tu nombre completo</label>
+                        <input type="text" id="customerName" placeholder="Ej. Carlos Mendoza" maxlength="60" autocomplete="name" required>
+                        <small class="field-error" id="customerNameError" role="alert"></small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="customerPhone">Tu número de WhatsApp</label>
+                        <input type="tel" id="customerPhone" placeholder="Ej. 9988-7766" inputmode="numeric" maxlength="9" autocomplete="tel" required>
+                        <small class="field-error" id="customerPhoneError" role="alert"></small>
+                    </div>
+
+                    <div id="singleProductFields">
+                        <div class="form-group">
+                            <label for="orderProduct">Producto a pedir</label>
+                            <select id="orderProduct"></select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="orderQty">Cantidad</label>
+                            <input type="number" id="orderQty" min="1" max="50" value="1" required>
+                        </div>
+                    </div>
+
+                    <div id="cartSummaryField" class="cart-order-summary" style="display: none;"></div>
+
+                    <button type="submit" class="btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> ENVIAR PEDIDO POR WHATSAPP
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: Mis Pedidos -->
+    <div class="modal-backdrop" id="myOrdersModal">
+        <div class="modal-box">
+            <button class="modal-close" data-close="myOrdersModal" aria-label="Cerrar">&times;</button>
+            <div class="modal-body-padded">
+                <h2>Mis Pedidos</h2>
+                <p class="modal-subtitle">Revisa el estado de tus mojitos en tiempo real</p>
+                <div id="myOrdersList" class="cart-list" style="max-height: 350px; overflow-y: auto;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pie de página -->
+    <footer class="footer">
+        <div class="container">
+            <ul class="social-links">
+                <li>
+                    <a href="https://www.instagram.com/mojitoszero_uth?jplx=dzV4aXFua2VpeHJ5&utm_source=qr" target="_blank"
+                        aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </li>
+            </ul>
+            <p class="copyright">Copyright &copy; Mojitos; Estudiantes: Anyi, Alex, Jordy 2026.</p>
+        </div>
+    </footer>
+
+    <div id="toast" class="toast">Producto añadido al carrito</div>
+
+    <!-- Botón del Bartender IA -->
+    <button type="button" id="mojitoFabBtn" class="mojito-fab-btn" onclick="mojitoAiAbrirModal()"
+        aria-label="Abrir Bartender Virtual IA">
+        <span class="mojito-fab-icon">🌿</span>
+        <span class="mojito-fab-text">Tu Bartender IA</span>
+    </button>
+
+    <!-- Ventana Modal que carga bartender-ia.html -->
+    <div id="mojitoAiModal" class="mojito-ai-modal" role="dialog" aria-modal="true" aria-label="Bartender Virtual Mojitos"
+        onclick="mojitoAiCerrarFuera(event)">
+        <div class="mojito-ai-modal-dialog mojito-ai-modal-frame-wrap">
+            <button type="button" class="mojito-ai-close-btn" onclick="mojitoAiCerrarModal()"
+                aria-label="Cerrar Bartender IA">&times;</button>
+            <iframe id="mojitoAiFrame" class="mojito-ai-frame" src="" title="Bartender Virtual Mojitos"></iframe>
+        </div>
+    </div>
+
+    <script src="JS/bartender_modal.js"></script>
+    <script src="JS/main.js"></script>
+    <script src="JS/catalogo.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,495 @@
+/* --- BARRA SUPERIOR EN CATÁLOGO --- */
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.cart-btn-nav {
+    position: relative;
+    background: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-dark);
+    padding: 0.45rem 0.75rem;
+    border-radius: 4px;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.cart-badge {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background-color: var(--primary-color);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 800;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- CABECERA DEL CATÁLOGO --- */
+.catalog-header {
+    padding: 6rem 1.25rem 1.5rem;
+    text-align: center;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.catalog-header h1 {
+    font-family: var(--font-sans);
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 0.4rem;
+}
+
+.catalog-header p {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+/* --- GRID DE PRODUCTOS --- */
+.catalog-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.75rem 1rem 3.5rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columnas en móvil */
+    gap: 1rem;
+}
+
+.product-card {
+    background: #ffffff;
+    border: 1px solid var(--border-light);
+    border-radius: 6px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card-img-wrap {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: white;
+    overflow: hidden;
+}
+
+.card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+.card-info {
+    padding: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+}
+
+.card-title {
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text-dark);
+    margin-bottom: 0.35rem;
+    line-height: 1.25;
+}
+
+.card-price {
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+/* --- MODALES (DETALLE, CARRITO Y FORMULARIO) --- */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    overflow-y: auto;
+}
+
+.modal-backdrop.active {
+    display: flex;
+}
+
+.modal-box {
+    position: relative;
+    background: #ffffff;
+    width: 100%;
+    max-width: 480px;
+    border-radius: 8px;
+    overflow: hidden;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: modalFadeIn 0.2s ease;
+}
+
+@keyframes modalFadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--text-dark);
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 10;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.detail-img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    background-color: #e9ecef;
+    display: block;
+}
+
+.detail-body,
+.modal-body-padded {
+    padding: 1.5rem;
+}
+
+.detail-tag {
+    display: inline-block;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--primary-color);
+    background: #e8f5e9;
+    padding: 0.25rem 0.6rem;
+    border-radius: 3px;
+    margin-bottom: 0.5rem;
+}
+
+.detail-body h2,
+.modal-body-padded h2 {
+    font-family: var(--font-sans);
+    font-size: 1.5rem;
+    font-weight: 800;
+    margin-bottom: 0.25rem;
+}
+
+.detail-price {
+    font-family: var(--font-sans);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.detail-desc {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: #495057;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+}
+
+.detail-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.btn-secondary,
+.btn-primary-full,
+.btn-whatsapp {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    padding: 0.95rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    transition: background-color 0.2s ease;
+}
+
+.btn-secondary {
+    background-color: #f1f3f5;
+    color: var(--text-dark);
+    border: 1px solid var(--border-light);
+}
+
+.btn-secondary:hover {
+    background-color: #e9ecef;
+}
+
+.btn-primary-full {
+    background-color: var(--accent-teal);
+    color: #ffffff;
+}
+
+.btn-primary-full:hover {
+    background-color: #00657b;
+}
+
+.btn-whatsapp {
+    background-color: #25D366;
+    color: #ffffff;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.btn-whatsapp:hover {
+    background-color: #1ebe5d;
+}
+
+/* --- CARRITO --- */
+.modal-subtitle {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+}
+
+.cart-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-bottom: 1.25rem;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border-light);
+    padding-bottom: 0.75rem;
+    font-family: var(--font-sans);
+}
+
+.cart-item-info h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.cart-item-info span {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.cart-item-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.qty-btn {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--border-light);
+    background: #f8f9fa;
+    border-radius: 4px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-sans);
+    font-size: 1.1rem;
+    padding: 0.75rem 0;
+    border-top: 2px solid var(--border-light);
+    margin-bottom: 0.75rem;
+}
+
+/* --- FORMULARIO DE PEDIDO --- */
+.order-form .form-group {
+    margin-bottom: 1rem;
+}
+
+.order-form label {
+    display: block;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+    color: var(--text-dark);
+}
+
+.order-form input,
+.order-form select {
+    width: 100%;
+    padding: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 1rem; /* Evita zoom automático en iPhone al tocar el input */
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    background: #fff;
+}
+
+.cart-order-summary {
+    background: #f8f9fa;
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    padding: 0.85rem;
+    margin-bottom: 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+}
+
+/* --- TOAST DE NOTIFICACIÓN --- */
+.toast {
+    position: fixed;
+    bottom: 1.5rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background-color: var(--text-dark);
+    color: #fff;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 0.75rem 1.25rem;
+    border-radius: 30px;
+    z-index: 3000;
+    opacity: 0;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* --- PANTALLAS MEDIANAS Y GRANDES --- */
+@media (min-width: 768px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+    }
+
+    .card-title {
+        font-size: 1.15rem;
+    }
+
+    .nav-actions {
+        order: 3; /* para manener el icono del carro a lado derecho de la pantalla */
+    }
+}
+
+/* --- ESTILOS PASADOS DESDE Catalogo.html (próximos sabores, calificación, Mis Pedidos) --- */
+.upcoming-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e0e0e0;
+}
+.upcoming-header {
+    margin-bottom: 1.5rem;
+}
+.upcoming-header h2 {
+    margin-bottom: 0.4rem;
+}
+.upcoming-header p {
+    color: #555;
+    margin: 0;
+}
+.star-rating {
+    display: inline-flex;
+    gap: 0.25rem;
+    margin-top: 0.5rem;
+    cursor: pointer;
+}
+.star-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: 1.15rem;
+    color: #ccc;
+    cursor: pointer;
+}
+.star-btn.active {
+    color: #f5b301;
+}
+.rating-feedback {
+    display: block;
+    font-size: 0.85rem;
+    color: #555;
+    margin-top: 0.35rem;
+}
+.order-card-item {
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #fafafa;
+}
+.badge-pendiente {
+    background: #fff3cd;
+    color: #856404;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 6px;
+}
+.badge-listo {
+    background: #d4edda;
+    color: #155724;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-top: 6px;
+}
+
+/* --- VALIDACIÓN DEL FORMULARIO --- */
+.field-error {
+    display: none;
+    color: #dc3545;
+    font-size: 0.8rem;
+    margin-top: 0.3rem;
+}
+
+.field-error.show {
+    display: block;
+}
+
+.order-form input.input-invalid {
+    border-color: #dc3545;
+}

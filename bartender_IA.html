@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bartender Virtual Mojitos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Open+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="Css/bartender_IA.css">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: transparent;
+    }
+    .mojito-ai-card {
+      border-radius: 20px;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="mojito-ai-card">
+    <div class="mojito-ai-header">
+      <span class="mojito-ai-badge">Asistente Virtual IA · 100 % Sin Alcohol</span>
+      <h2>Bartender Virtual Mojitos</h2>
+      <p>Responde 3 preguntas rápidas y descubre tu sabor ideal · Frescura y sabor en cada sorbo</p>
+    </div>
+
+    <div class="mojito-ai-body">
+      <div id="mojitoAiQuiz">
+        <div class="mojito-ai-progress-wrap">
+          <div class="mojito-ai-progress-label">
+            <span id="mojitoAiStepText">Pregunta 1 de 3</span>
+            <span id="mojitoAiPercentText">33%</span>
+          </div>
+          <div class="mojito-ai-progress-bar">
+            <div id="mojitoAiProgressFill" class="mojito-ai-progress-fill"></div>
+          </div>
+        </div>
+
+        <h3 id="mojitoAiQuestionText" class="mojito-ai-question"></h3>
+        <div id="mojitoAiOptionsBox" class="mojito-ai-options"></div>
+      </div>
+
+      <div id="mojitoAiResult" class="mojito-ai-result">
+        <div class="mojito-ai-match-box">
+          <div class="mojito-ai-match-top">
+            <span id="mojitoAiMatchScore" class="mojito-ai-match-tag"></span>
+            <span class="mojito-ai-algo-tag">Algoritmo KNN</span>
+          </div>
+          <h3 id="mojitoAiDrinkName" class="mojito-ai-drink-name"></h3>
+
+          <div class="mojito-ai-specs">
+            <span class="mojito-ai-spec-pill">🥤 250 ml (Envase flexible)</span>
+            <span class="mojito-ai-spec-pill">💵 L. 45.00</span>
+            <span class="mojito-ai-spec-pill">🌿 Sin alcohol añadido</span>
+          </div>
+
+          <p id="mojitoAiReason" class="mojito-ai-reason"></p>
+          <p id="mojitoAiIngredients" class="mojito-ai-ingredients"></p>
+        </div>
+
+        <div class="mojito-ai-legal">
+          <strong>Información importante:</strong> Punto principal de venta en la universidad en Juticalpa, Olancho.
+          Producto artesanal sujeto a disponibilidad de inventario. Contiene bebida gaseosa; personas con alergias
+          o restricciones alimentarias deben consultar la lista completa de ingredientes y etiquetas antes de consumirlo.
+        </div>
+
+        <div class="mojito-ai-actions">
+          <button type="button" class="mojito-ai-btn-primary" onclick="mojitoAiConfirmarInteres()">
+            Pedir
+          </button>
+          <button type="button" class="mojito-ai-btn-secondary" onclick="mojitoAiReiniciar()">
+            Volver a elegir
+          </button>
+        </div>
+
+        <div id="mojitoAiOrderNote" class="mojito-ai-order-note"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="JS/bartender_IA.js"></script>
+</body>
+</html>

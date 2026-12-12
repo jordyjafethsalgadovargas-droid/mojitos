@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mojito Lab | Nosotros</title>
+   
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Open+Sans:wght@400;700;800&display=swap"
+        rel="stylesheet">
+   
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="Css/styles.css">
+    <link rel="stylesheet" href="Css/bartender_IA.css">
+</head>
+
+<body>
+    <!-- Navegación -->
+    <nav class="navbar" id="mainNav">
+        <div class="nav-container">
+            <a class="navbar-brand" href="index.html">Mojitos</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                MENÚ <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">INICIO</a></li>
+                <li><a href="Catalogo.html">CATÁLOGO</a></li>
+                <li><a href="#bartender-ia" onclick="mojitoAiAbrirModal(); return false;">BARTENDER IA</a></li>
+                <li><a href="Nosotros.html" class="active">NOSOTROS</a></li>
+                <li><a href="#contacto">CONTACTO</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="masthead fade-content" style="background-image: url('img/banner_1.jpg');">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>Mojitos Zero</h1>
+            <span class="subheading">Mojitos naturales preparados al momento para cada ocasión</span>
+            <!--<a href="Catalogo.html" class="btn-hero">EXPLORAR CATÁLOGO &rarr;</a>-->
+        </div>
+    </header>
+
+    <main class="container" id="nosotros">
+        <article class="post-preview">
+            <h2 class="post-title">¿Quienes somos?</h2>
+            <h3 class="post-subtitle">Mojitos es un emprendimiento dedicado a la elaboración y comercialización de
+                bebidas refrescantes sin alcohol, preparadas artesanalmente mediante la combinación de limón,
+                hierbabuena, azúcar y bebidas gaseosas, complementadas con sabores frutales.</h3>
+            <h3 class="post-subtitle">Nuestro propósito es ofrecer a los consumidores una alternativa refrescante,
+                atractiva y accesible, mediante bebidas con combinaciones de sabores diferentes y una presentación
+                práctica. </h3>
+        </article>
+        <hr class="divider">
+        <article class="post-preview">
+            <h2 class="post-title">Historia y propósito</h2>
+            <h3 class="post-subtitle">Mojitos nace como una iniciativa de emprendimiento que busca ofrecer
+                una bebida diferente dentro del mercado local, aprovechando la
+                combinación de ingredientes cítricos y frutales para crear una
+                experiencia refrescante. </h3>
+            <h3 class="post-subtitle">Su propósito es brindar productos de elaboración artesanal, con buena
+                presentación, sabores agradables y precios accesibles para los
+                consumidores. </h3>
+        </article>
+        <hr class="divider">
+        <article class="post-preview">
+            <h2 class="post-title">¿Qué nos hace diferentes?</h2>
+            <ul>
+                <li><h3 class="post-subtitle">Ofrecemos bebidas sin alcohol.</h3></li>
+                <li><h3 class="post-subtitle">Elaboramos nuestros productos artesanalmente.</h3></li>
+                <li><h3 class="post-subtitle">Contamos con dos variedades de sabores, junto con nuevos sabores a lanzarse en un futuro próximo.</h3></li>
+                <li><h3 class="post-subtitle">Utilizamos una combinación de limón y hierbabuena.</h3></li>
+                <li><h3 class="post-subtitle">Ofrecemos una presentación individual de 250 ml.</h3></li>
+                <li><h3 class="post-subtitle">Comercializamos nuestros productos a un precio de L. 45.00.</h3></li>
+            </ul>
+        </article>
+        <hr class="divider">
+
+        <article class="post-preview">
+            <h2 class="post-title">Advertencias importantes</h2>
+            <ul>
+                <li><h3 class="post-subtitle">Producto sin alcohol añadido.</h3></li>
+                <li><h3 class="post-subtitle">Contiene bebida gaseosa.</h3></li>
+                <li><h3 class="post-subtitle">Puede contener ingredientes o componentes de los productos comerciales utilizados que deben verificarse en sus etiquetas.</h3></li>
+                <li><h3 class="post-subtitle">Las personas con alergias o restricciones alimentarias deberán consultar la lista completa de ingredientes antes de consumirlo.</h3></li>
+                <li><h3 class="post-subtitle">La vida útil y las condiciones definitivas de conservación están pendientes de validación.</h3></li>
+            </ul>
+        </article>
+        <hr class="divider">
+
+        <article class="post-preview">
+            <h2 class="post-title">Descubre nuestros sabores</h2>
+            <h3 class="post-subtitle"></h3>
+            <h3 class="post-subtitle">Accede al catalogo completo y explora una variedad de sabores actualmente disponibles, además de poder votar por que sabores esperas más.</h3>
+        </article>
+        <div class="cta-container">
+            <a class="btn-primary" href="Catalogo.html">VER CATÁLOGO COMPLETO &rarr;</a>
+        </div>
+        <hr class="divider">
+    </main>
+
+    <footer class="footer" id="contacto">
+        <div class="container">
+            <ul class="social-links">
+                <li>
+                    <a href="https://www.instagram.com/mojitoszero_uth?jplx=dzV4aXFua2VpeHJ5&utm_source=qr"
+                        target="_blank" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </li>
+            </ul>
+            <p class="copyright">Copyright &copy; Mojitos Estudiantes: Anyi, Alex, Jordy 2026.</p>
+        </div>
+    </footer>
+
+    <!-- Botón del Bartender IA -->
+    <button type="button" id="mojitoFabBtn" class="mojito-fab-btn" onclick="mojitoAiAbrirModal()"
+        aria-label="Abrir Bartender Virtual IA">
+        <span class="mojito-fab-icon">🌿</span>
+        <span class="mojito-fab-text">Tu Bartender IA</span>
+    </button>
+
+    <!-- Ventana Modal que carga bartender-ia.html -->
+    <div id="mojitoAiModal" class="mojito-ai-modal" role="dialog" aria-modal="true"
+        aria-label="Bartender Virtual Mojitos" onclick="mojitoAiCerrarFuera(event)">
+        <div class="mojito-ai-modal-dialog mojito-ai-modal-frame-wrap">
+            <button type="button" class="mojito-ai-close-btn" onclick="mojitoAiCerrarModal()"
+                aria-label="Cerrar Bartender IA">&times;</button>
+            <iframe id="mojitoAiFrame" class="mojito-ai-frame" src="" title="Bartender Virtual Mojitos"></iframe>
+        </div>
+    </div>
+
+    <script src="JS/bartender_modal.js"></script>
+    <script src="JS/main.js"></script>
+</body>
+
+</html>

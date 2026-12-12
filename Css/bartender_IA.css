@@ -1,0 +1,408 @@
+/* =========================================
+   ESTILO BARTENDER VIRTUAL IA (WIDGET CHAT)
+   ========================================= */
+.mojito-fab-btn {
+  --m-green: #78A94A;
+  --m-green-dark: #4E732D;
+  --m-yellow: #E9C94A;
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 9999;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: linear-gradient(135deg, var(--m-green) 0%, var(--m-green-dark) 100%);
+  color: #ffffff;
+  border: 2px solid var(--m-yellow);
+  border-radius: 999px;
+  padding: 0.8rem 1.25rem;
+  font-family: 'Open Sans', 'Segoe UI', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(78, 115, 45, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mojito-fab-btn:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 14px 30px rgba(78, 115, 45, 0.45);
+}
+
+.mojito-fab-icon {
+  font-size: 1.2rem;
+  line-height: 1;
+}
+
+/* Ventana flotante tipo chat */
+.mojito-ai-modal {
+  display: none;
+  position: fixed;
+  bottom: 84px;
+  right: 22px;
+  width: min(430px, calc(100vw - 28px));
+  height: min(640px, calc(100vh - 108px));
+  z-index: 9998;
+  border-radius: 20px;
+  box-shadow: 0 18px 42px rgba(20, 32, 12, 0.28);
+}
+
+.mojito-ai-modal.is-open {
+  display: block;
+  animation: mojitoChatPop 0.22s ease;
+}
+
+@keyframes mojitoChatPop {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.mojito-ai-modal-dialog {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #ffffff;
+  border: 2px solid #78A94A;
+}
+
+.mojito-ai-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 20;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.95);
+  color: #222222;
+  font-size: 1.35rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.mojito-ai-close-btn:hover {
+  background: #E9C94A;
+  transform: rotate(90deg);
+}
+
+.mojito-ai-frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: #ffffff;
+}
+
+/* Tarjeta interna del Bartender IA */
+.mojito-ai-card {
+  --m-green: #78A94A;
+  --m-green-dark: #4E732D;
+  --m-green-soft: #F2F7ED;
+  --m-yellow: #E9C94A;
+  --m-yellow-soft: #FDF9E7;
+  --m-text: #222222;
+  --m-muted: #5A626A;
+  font-family: 'Open Sans', 'Segoe UI', sans-serif;
+  background: linear-gradient(180deg, #ffffff 0%, var(--m-green-soft) 100%);
+  color: var(--m-text);
+  min-height: 100%;
+  box-sizing: border-box;
+}
+
+.mojito-ai-header {
+  background: linear-gradient(135deg, var(--m-green) 0%, var(--m-green-dark) 100%);
+  color: #ffffff;
+  padding: 1.45rem 2.8rem 1.45rem 1.4rem;
+  text-align: center;
+}
+
+.mojito-ai-badge {
+  display: inline-block;
+  background-color: var(--m-yellow);
+  color: #222222;
+  font-weight: 800;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 0.5rem;
+}
+
+.mojito-ai-header h2 {
+  margin: 0 0 0.3rem 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.mojito-ai-header p {
+  margin: 0;
+  font-family: 'Lora', Georgia, serif;
+  font-style: italic;
+  font-size: 0.9rem;
+  color: #F2F7ED;
+  line-height: 1.4;
+}
+
+.mojito-ai-body {
+  padding: 1.25rem 1.3rem 1.5rem;
+}
+
+/* Barra de progreso */
+.mojito-ai-progress-wrap {
+  margin-bottom: 1.1rem;
+}
+
+.mojito-ai-progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--m-green-dark);
+  margin-bottom: 0.38rem;
+}
+
+.mojito-ai-progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #DCE6D5;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.mojito-ai-progress-fill {
+  height: 100%;
+  width: 33.3%;
+  background: linear-gradient(90deg, var(--m-green) 0%, var(--m-green-dark) 100%);
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+/* Pregunta y opciones */
+.mojito-ai-question {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--m-green-dark);
+  margin: 0 0 0.85rem 0;
+  line-height: 1.35;
+}
+
+.mojito-ai-options {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.mojito-ai-option-btn {
+  text-align: left;
+  background: #ffffff;
+  border: 2px solid #DCE6D5;
+  border-radius: 14px;
+  padding: 0.85rem 1rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  font-family: inherit;
+  box-shadow: 0 2px 6px rgba(78, 115, 45, 0.05);
+}
+
+.mojito-ai-option-btn:hover {
+  border-color: var(--m-green);
+  background-color: var(--m-green-soft);
+  transform: translateY(-2px);
+}
+
+.mojito-ai-option-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--m-text);
+}
+
+.mojito-ai-option-desc {
+  font-size: 0.85rem;
+  color: var(--m-muted);
+  line-height: 1.35;
+}
+
+/* Resultado */
+.mojito-ai-result {
+  display: none;
+  animation: mojitoFadeIn 0.3s ease;
+}
+
+@keyframes mojitoFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mojito-ai-match-box {
+  background: var(--m-yellow-soft);
+  border: 2px solid var(--m-yellow);
+  border-radius: 16px;
+  padding: 1.15rem;
+  margin-bottom: 0.95rem;
+}
+
+.mojito-ai-match-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-bottom: 0.5rem;
+}
+
+.mojito-ai-match-tag {
+  background: var(--m-green);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.78rem;
+  padding: 0.28rem 0.7rem;
+  border-radius: 999px;
+}
+
+.mojito-ai-algo-tag {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--m-green-dark);
+}
+
+.mojito-ai-drink-name {
+  margin: 0.15rem 0 0.5rem 0;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--m-green-dark);
+}
+
+.mojito-ai-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.mojito-ai-spec-pill {
+  background: #ffffff;
+  border: 1px solid #E2D59B;
+  border-radius: 8px;
+  padding: 0.28rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--m-text);
+}
+
+.mojito-ai-reason {
+  font-size: 0.9rem;
+  line-height: 1.48;
+  margin: 0 0 0.7rem 0;
+}
+
+.mojito-ai-ingredients {
+  font-size: 0.84rem;
+  color: var(--m-muted);
+  background: #ffffff;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.mojito-ai-legal {
+  font-size: 0.75rem;
+  color: var(--m-muted);
+  background: #ffffff;
+  border-left: 4px solid var(--m-green);
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  margin-bottom: 0.95rem;
+  line-height: 1.4;
+}
+
+.mojito-ai-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.mojito-ai-btn-primary {
+  width: 100%;
+  background: linear-gradient(135deg, var(--m-green) 0%, var(--m-green-dark) 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  font-size: 0.94rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.15s ease;
+}
+
+.mojito-ai-btn-primary:hover {
+  opacity: 0.95;
+  transform: translateY(-1px);
+}
+
+.mojito-ai-btn-secondary {
+  width: 100%;
+  background: #ffffff;
+  color: var(--m-green-dark);
+  border: 2px solid var(--m-green);
+  border-radius: 12px;
+  padding: 0.7rem 1rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.mojito-ai-btn-secondary:hover {
+  background: var(--m-green-soft);
+}
+
+.mojito-ai-order-note {
+  display: none;
+  margin-top: 0.85rem;
+  padding: 0.8rem 0.9rem;
+  background: var(--m-green-soft);
+  border: 1px solid var(--m-green);
+  border-radius: 10px;
+  font-size: 0.86rem;
+  color: var(--m-green-dark);
+  line-height: 1.45;
+}
+
+@media (max-width: 540px) {
+  .mojito-fab-btn {
+    bottom: 16px;
+    right: 16px;
+    padding: 0.72rem 1rem;
+    font-size: 0.88rem;
+  }
+
+  .mojito-ai-modal {
+    bottom: 74px;
+    right: 14px;
+    width: calc(100vw - 28px);
+    height: calc(100vh - 96px);
+  }
+}

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mojito Lab | Inicio</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Open+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="Css/styles.css">
+    <link rel="stylesheet" href="Css/bartender_IA.css">
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav class="navbar" id="mainNav">
+        <div class="nav-container">
+            <a class="navbar-brand" href="index.html">Mojitos</a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                MENÚ <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">INICIO</a></li>
+                <li><a href="Catalogo.html">CATÁLOGO</a></li>
+                <li><a href="#bartender-ia" onclick="mojitoAiAbrirModal(); return false;">BARTENDER IA</a></li>
+                <li><a href="Nosotros.html">NOSOTROS</a></li>
+                <li><a href="#contacto">CONTACTO</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Cabecera Principal (Hero) -->
+    <header class="masthead" style="background-image: url('img/banner_1.jpg');">
+        <div class="overlay"></div>
+        <div class="hero-content">
+            <h1>Frescura Artesanal</h1>
+            <span class="subheading">Mojitos naturales preparados al momento para cada ocasión</span>
+            <!--<a href="Catalogo.html" class="btn-hero">EXPLORAR CATÁLOGO &rarr;</a>-->
+        </div>
+    </header>
+
+    <!-- Contenido Editorial -->
+    <main class="container" id="nosotros">
+
+        <article class="post-preview">
+            <a href="Nosotros.html">
+                <h2 class="post-title">¿Quienes somos?</h2>
+                <h3 class="post-subtitle">Descubre más acerca de nosotros.</h3>
+            </a>
+            <p class="post-meta">Mojitos Zero</p>
+        </article>
+        <hr class="divider">
+        
+        <article class="post-preview">
+            <a href="Catalogo.html">
+                <h2 class="post-title">Hierbabuena fresca, lima recién exprimida y el balance exacto</h2>
+                <h3 class="post-subtitle">Descubre nuestra línea clásica y nuestras combinaciones de frutas tropicales.</h3>
+            </a>
+            <p class="post-meta">Calidad artesanal &bull; Sin jarabes artificiales</p>
+        </article>
+        <hr class="divider">
+
+        <article class="post-preview">
+            <a href="Catalogo.html">
+                <h2 class="post-title">Opciones 100% sin alcohol para todos los gustos</h2>
+                <h3 class="post-subtitle">Disfruta nuestras refrescantes combinaciones artesanales de fresa y maracuyá.</h3>
+            </a>
+            <p class="post-meta">Presentación práctica de 250 ml</p>
+        </article>
+        <hr class="divider">
+
+        <article class="post-preview">
+            <a href="#contacto">
+                <h2 class="post-title">Pedidos directos y punto de venta</h2>
+                <h3 class="post-subtitle">Encuéntranos en la universidad en Juticalpa, Olancho, o consulta por WhatsApp.</h3>
+            </a>
+            <p class="post-meta">Pedidos directos por WhatsApp</p>
+        </article>
+        <hr class="divider">
+
+        <!-- Botón que lleva a catalogo -->
+        <div class="cta-container">
+            <a class="btn-primary" href="Catalogo.html">VER CATÁLOGO COMPLETO &rarr;</a>
+        </div>
+
+    </main>
+
+    <!-- Pie de pagina -->
+    <footer class="footer" id="contacto">
+        <div class="container">
+            <ul class="social-links">
+                <li>
+                    <a href="https://www.instagram.com/mojitoszero_uth?jplx=dzV4aXFua2VpeHJ5&utm_source=qr" target="_blank" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                </li>
+            </ul>
+            <p class="copyright">Copyright &copy; Mojitos Estudiantes: Anyi, Alex, Jordy 2026.</p>
+        </div>
+    </footer>
+
+    <!-- Botón del Bartender IA -->
+    <button type="button" id="mojitoFabBtn" class="mojito-fab-btn" onclick="mojitoAiAbrirModal()"
+        aria-label="Abrir Bartender Virtual IA">
+        <span class="mojito-fab-icon">🌿</span>
+        <span class="mojito-fab-text">Tu Bartender IA</span>
+    </button>
+    
+    <!-- Ventana Modal que carga bartender-ia.html -->
+    <div id="mojitoAiModal" class="mojito-ai-modal" role="dialog" aria-modal="true" aria-label="Bartender Virtual Mojitos"
+        onclick="mojitoAiCerrarFuera(event)">
+        <div class="mojito-ai-modal-dialog mojito-ai-modal-frame-wrap">
+            <button type="button" class="mojito-ai-close-btn" onclick="mojitoAiCerrarModal()"
+                aria-label="Cerrar Bartender IA">&times;</button>
+            <iframe id="mojitoAiFrame" class="mojito-ai-frame" src="" title="Bartender Virtual Mojitos"></iframe>
+        </div>
+    </div>
+    
+    <script src="JS/bartender_modal.js"></script>
+    <script src="JS/main.js"></script>
+</body>
+</html>
